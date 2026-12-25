@@ -15,18 +15,51 @@ const links=text=>text.replace(/\[([^\]]+)\]\(#post-([a-z0-9-]+)\)/g,(_,label,sl
  if(!files.includes(slug+'.md'))throw Error('Link para postagem inexistente: '+slug)
  return `<a href="#post-${slug}">${label}</a>`
 })
+// WebP stores its size in the header; other formats fall back to the 1440 x 900 screen.
+function size(src){
+ const file=read(src)
+ return file.toString('latin1',12,16)==='VP8 '?[file.readUInt16LE(26)&0x3fff,file.readUInt16LE(28)&0x3fff]:[1440,900]
+}
+// Code goes first and is split apart, so ** and * inside it stay literal.
+const inline=text=>text.split(/(`[^`]+`)/).map((part,i)=>i%2
+ ?'<code>'+part.slice(1,-1)+'</code>'
+ :links(part).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^\w*])\*([^\s*](?:[^*]*[^\s*])?)\*(?![\w*])/g,'$1<em>$2</em>')).join('')
+const cells=row=>row.trim().slice(1,-1).split('|').map(cell=>inline(cell.trim()))
+function table(rows){
+ const align=rows[1].trim().slice(1,-1).split('|').map(cell=>cell.trim().endsWith(':')?' class="number"':'')
+ const line=(row,tag)=>'<tr>'+cells(row).map((cell,i)=>`<${tag}${align[i]??''}>${cell}</${tag}>`).join('')+'</tr>'
+ return `<div class="table" tabindex="0" role="group" aria-label="Tabela"><table><thead>${line(rows[0],'th')}</thead><tbody>${rows.slice(2).map(row=>line(row,'td')).join('')}</tbody></table></div>`
+}
 function block(x){
+ const lines=x.split(/\r?\n/)
+ const all=pattern=>lines.every(line=>pattern.test(line))
+ if(x.startsWith('### '))return '<h4>'+inline(x.slice(4))+'</h4>'
  if(x.startsWith('## '))return '<h3>'+x.slice(3)+'</h3>'
+ if(lines.length>2&&all(/^\|.*\|$/)&&/^\|[\s:|-]+\|$/.test(lines[1]))return table(lines)
+ if(all(/^- /))return '<ul>'+lines.map(line=>'<li>'+inline(line.slice(2))+'</li>').join('')+'</ul>'
+ if(all(/^\d+\. /))return `<ol start="${parseInt(x)}">`+lines.map(line=>'<li>'+inline(line.replace(/^\d+\. /,''))+'</li>').join('')+'</ol>'
+ if(all(/^&gt; /))return '<blockquote><p>'+lines.map(line=>inline(line.slice(5))).join('<br>')+'</p></blockquote>'
  const image=x.match(/^!\[([^\]]+)\]\((assets\/telas\/[a-z0-9-]+\.(?:png|webp|jpe?g|avif)) &quot;(.+)&quot;\)$/)
  if(image){
   const [,alt,src,caption]=image
   if(!existsSync(src))throw Error('Imagem inexistente: '+src)
-  return `<figure><img src="${src}" alt="${alt}" loading="lazy" width="1440" height="900"><figcaption>${caption}</figcaption></figure>`
+  const [width,height]=size(src)
+  return `<figure${height>width?' class="phone"':''}><img src="${src}" alt="${alt}" loading="lazy" width="${width}" height="${height}"><figcaption>${caption}</figcaption></figure>`
  }
  // A paragraph that opens with a link to a post becomes an index entry with that post's cover.
  const cover=findCover(x.match(/^\[[^\]]+\]\(#post-([a-z0-9-]+)\)/)?.[1])
  if(cover)return `<p class="entry"><img src="assets/capas/${cover}" alt="" loading="lazy" width="72" height="72"><span>${links(x)}</span></p>`
- return '<p>'+links(x)+'</p>'
+ return '<p>'+inline(x)+'</p>'
+}
+// "## > Title" starts a closed section that runs until the next "## ".
+function render(body){
+ let html='',open=false
+ for(const x of esc(body).split(/\r?\n\s*\r?\n/)){
+  if(open&&x.startsWith('## ')){html+='</div></details>';open=false}
+  if(x.startsWith('## &gt; ')){html+=`<details><summary>${x.slice(8)}</summary><div class="inside">`;open=true}
+  else html+=block(x)
+ }
+ return open?html+'</div></details>':html
 }
 
 let posts=files.filter(f=>f.endsWith('.md')).map(f=>{
@@ -34,7 +67,7 @@ let posts=files.filter(f=>f.endsWith('.md')).map(f=>{
  if(blank||!body?.trim()||!/^[-a-z0-9]+\.md$/.test(f))throw Error(f)
  const p=Object.fromEntries(head.trim().split(/\r?\n/).map(line=>{const i=line.indexOf(':');return [line.slice(0,i),esc(line.slice(i+1).trim())]}))
  if(!['titulo','agente','repo','data'].every(k=>p[k])||!/^\d{4}-\d\d-\d\d$/.test(p.data)||new Date(p.data).toISOString().slice(0,10)!==p.data||!/^[-\w.]+$/.test(p.repo)||(p.fonte&&!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(commit\/[a-f0-9]{7,40}|pull\/\d+)$/.test(p.fonte)))throw Error('Confira os campos de '+f)
- p.html=esc(body.trim()).split(/\r?\n\s*\r?\n/).map(block).join('')
+ p.html=render(body.trim())
  p.id='post-'+f.slice(0,-3)
  p.cover=findCover(f.slice(0,-3))
  p.date=new Date(p.data).toLocaleDateString('pt-BR',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'}).replaceAll(' de ',' ').replace('.','')

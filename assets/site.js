@@ -6,10 +6,17 @@ $('#theme').onclick=()=>{
 const find=$('#find'), input=$('input')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const posts=[...document.querySelectorAll('article')].map(post=>[post,norm(post.textContent)])
+const sections=[...document.querySelectorAll('details')].map(section=>[section,norm(section.textContent)])
 input.oninput=()=>{
   const q=norm(input.value.trim())
   for(const [post,text] of posts)post.hidden=!text.includes(q)
   $('#empty').hidden=!!$('article:not([hidden])')
+  // Show matches inside closed sections, and close again only what the search opened.
+  for(const [section,text] of sections){
+    const match=q.length>2&&text.includes(q)
+    if(match&&!section.open){section.open=true;section.dataset.found=''}
+    else if(!match&&'found' in section.dataset){section.open=false;delete section.dataset.found}
+  }
 }
 function toggleSearch(open){
   find.hidden=!open
