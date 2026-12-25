@@ -103,3 +103,5 @@ function startGlow(target,shape){
 }
 
 
+
+if(!posts.length)startGlow(scenes[0],shapes[0])

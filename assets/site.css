@@ -87,3 +87,8 @@ article:target h2 a{color:var(--ac)}
  .meta{gap:8px;flex-wrap:wrap;font-size:11px}.meta span:before{margin-right:8px}
  h2{font-size:clamp(21px,5.9vw,26px)}
 }
+
+.waiting .feed{align-self:center}
+.waiting .soon{font-size:clamp(24px,3vw,42px);line-height:1.15;font-weight:bold;letter-spacing:-.04em;color:var(--fg);text-wrap:balance}
+.waiting footer a{display:none}
+@media(max-width:800px){.waiting aside{display:block;position:static;margin-top:24px;padding:0}.waiting .drawing{height:48vh}.waiting .feed{text-align:center}.waiting footer{justify-content:center}}

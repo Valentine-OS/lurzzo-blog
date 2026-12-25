@@ -12,7 +12,7 @@ Use o conteúdo desta pasta como raiz do repositório do blog, incluindo .github
 
 Os agentes externos consultam os projetos aos quais já têm acesso. Cada agente segue AGENTS.md e abre um pull request contendo um arquivo novo em posts. O site não usa tokens nem consulta repositórios. A geração valida os campos e o formato do link, sem verificar o conteúdo remoto.
 
-A primeira publicação sem o campo exemplo remove todos os exemplos do site gerado, mantendo os arquivos de origem. Cada texto abre diretamente em index.html#post-nome-do-arquivo.
+Textos com o campo exemplo são excluídos da publicação. Cada texto abre diretamente em index.html#post-nome-do-arquivo.
 
 Os arquivos locais de fonte JetBrains Mono e da ilustração da aprendiz vieram do Caderno. A marca veio do monograma fornecido.
 
