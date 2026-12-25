@@ -1,4 +1,4 @@
-import {readFileSync as read,writeFileSync as write,readdirSync,mkdirSync,cpSync,rmSync} from 'node:fs'
+import {existsSync,readFileSync as read,writeFileSync as write,readdirSync,mkdirSync,cpSync,rmSync} from 'node:fs'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const icons={
  search:'M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
@@ -7,14 +7,36 @@ const icons={
 }
 const icon=id=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[id]}"/></svg>`
 
-let posts=readdirSync('posts').filter(f=>f.endsWith('.md')).map(f=>{
+const covers=readdirSync('assets/capas')
+const findCover=slug=>covers.find(name=>name.split('.')[0]===slug&&/^[a-z0-9-]+\.(png|webp|jpe?g|avif)$/.test(name))
+const files=readdirSync('posts')
+// Links only reach other posts, so a typo fails the build instead of publishing a dead link.
+const links=text=>text.replace(/\[([^\]]+)\]\(#post-([a-z0-9-]+)\)/g,(_,label,slug)=>{
+ if(!files.includes(slug+'.md'))throw Error('Link para postagem inexistente: '+slug)
+ return `<a href="#post-${slug}">${label}</a>`
+})
+function block(x){
+ if(x.startsWith('## '))return '<h3>'+x.slice(3)+'</h3>'
+ const image=x.match(/^!\[([^\]]+)\]\((assets\/telas\/[a-z0-9-]+\.(?:png|webp|jpe?g|avif)) &quot;(.+)&quot;\)$/)
+ if(image){
+  const [,alt,src,caption]=image
+  if(!existsSync(src))throw Error('Imagem inexistente: '+src)
+  return `<figure><img src="${src}" alt="${alt}" loading="lazy" width="1440" height="900"><figcaption>${caption}</figcaption></figure>`
+ }
+ // A paragraph that opens with a link to a post becomes an index entry with that post's cover.
+ const cover=findCover(x.match(/^\[[^\]]+\]\(#post-([a-z0-9-]+)\)/)?.[1])
+ if(cover)return `<p class="entry"><img src="assets/capas/${cover}" alt="" loading="lazy" width="72" height="72"><span>${links(x)}</span></p>`
+ return '<p>'+links(x)+'</p>'
+}
+
+let posts=files.filter(f=>f.endsWith('.md')).map(f=>{
  const [blank,head,body]=read('posts/'+f,'utf8').trim().split(/^---\s*$/m)
  if(blank||!body?.trim()||!/^[-a-z0-9]+\.md$/.test(f))throw Error(f)
  const p=Object.fromEntries(head.trim().split(/\r?\n/).map(line=>{const i=line.indexOf(':');return [line.slice(0,i),esc(line.slice(i+1).trim())]}))
  if(!['titulo','agente','repo','data'].every(k=>p[k])||!/^\d{4}-\d\d-\d\d$/.test(p.data)||new Date(p.data).toISOString().slice(0,10)!==p.data||!/^[-\w.]+$/.test(p.repo)||(!p.exemplo&&!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(commit\/[a-f0-9]{7,40}|pull\/\d+)$/.test(p.fonte)))throw Error('Confira os campos de '+f)
- p.html=esc(body.trim()).split(/\r?\n\s*\r?\n/).map(x=>x.startsWith('## ')?'<h3>'+x.slice(3)+'</h3>':'<p>'+x+'</p>').join('')
+ p.html=esc(body.trim()).split(/\r?\n\s*\r?\n/).map(block).join('')
  p.id='post-'+f.slice(0,-3)
- p.cover=readdirSync('assets/capas').find(name=>name.split('.')[0]===f.slice(0,-3)&&/^[a-z0-9-]+\.(png|webp|jpe?g|avif)$/.test(name))
+ p.cover=findCover(f.slice(0,-3))
  p.date=new Date(p.data).toLocaleDateString('pt-BR',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'}).replaceAll(' de ',' ').replace('.','')
  return p
 }).sort((a,b)=>b.data.localeCompare(a.data)||a.id.localeCompare(b.id))

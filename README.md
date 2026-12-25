@@ -17,3 +17,5 @@ Textos com o campo exemplo são excluídos da publicação. Cada texto abre dire
 Os arquivos locais de fonte JetBrains Mono e da ilustração da aprendiz vieram do Caderno. A marca veio do monograma fornecido.
 
 
+
+As telas que aparecem dentro dos textos ficam em `assets/telas/`. O formato dos links entre postagens e das imagens está em AGENTS.md.
