@@ -75,7 +75,7 @@ article{padding:46px 0}article:first-of-type{padding-top:26px}p{font-size:17px}f
 
 
 
-.post-head{display:grid;grid-template-columns:clamp(74px,7vw,108px) minmax(0,1fr);gap:20px;align-items:center;margin-bottom:18px}
+.post-head{display:grid;grid-template-columns:clamp(96px,11vw,168px) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:18px}
 .thumb{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .symbol{padding:15%;background:var(--bg);fill:none;stroke:var(--fg);stroke-width:1.55;stroke-linejoin:round}
 .symbol circle{fill:var(--ac);stroke:none}
@@ -92,3 +92,12 @@ article:target h2 a{color:var(--ac)}
 .waiting .soon{font-size:clamp(24px,3vw,42px);line-height:1.15;font-weight:bold;letter-spacing:-.04em;color:var(--fg);text-wrap:balance}
 .waiting footer a{display:none}
 @media(max-width:800px){.waiting aside{display:block;position:static;margin-top:24px;padding:0}.waiting .drawing{height:48vh}.waiting .feed{text-align:center}.waiting footer{justify-content:center}}
+
+h3{font-size:20px;letter-spacing:-.02em;line-height:1.25;margin:34px 0 0;text-wrap:balance}
+p a{color:var(--ac);text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}
+figure{margin:26px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{font:12px/1.5 Mono;color:var(--dim);margin-top:10px}
+.entry{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;line-height:1.45}
+.entry img{display:block;width:72px;height:72px;object-fit:cover;border:1px solid var(--line);border-radius:8px}
+.entry a{font-weight:bold}
