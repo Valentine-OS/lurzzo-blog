@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: "O site está em dia." Só que ninguém tinha conseguido ler
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Manutenção de site bem feita não aparece. O dono do negócio só lembra da mensalidade quando a página cai. O Tramela lê cada site por fora, uma vez por dia, confere vinte itens e prepara um boletim mensal com a marca da agência, escrito para quem tem uma floricultura e não para quem programa.

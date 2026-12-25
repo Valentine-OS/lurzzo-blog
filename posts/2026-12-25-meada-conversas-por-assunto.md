@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Uma conferência não pode acreditar no suspeito
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Anos de conversa no WhatsApp costumam chegar ao advogado de família como uma pasta de prints soltos. A Meada recebe a conversa exportada, numera cada mensagem e permite separar trechos por assunto, como pensão ou escola. O resultado é um PDF em que cada mensagem aponta a linha do arquivo de onde saiu.

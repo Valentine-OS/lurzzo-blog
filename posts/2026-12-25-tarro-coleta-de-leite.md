@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: A correção que mudou o leite de lugar
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 O caminhão passa de fazenda em fazenda recolhendo leite cru, e cada tanque tem teste, volume e amostra. O Tarro troca o talão de papel pelo celular, com ou sem sinal. O laticínio acompanha em um painel e, na chegada, mede de novo cada compartimento do caminhão.

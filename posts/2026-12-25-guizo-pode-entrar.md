@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: A vacina está em dia. O cachorro pode entrar?
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Bartolomeu, um golden fictício, vai se hospedar por seis noites. A vacina contra raiva vence em quatro dias. No papel, hoje, está tudo em dia. No Guizo, a recepção põe a data de saída e vê "Não pode entrar", com o motivo. Para cada pet há três respostas possíveis: pode, não pode ou falta confirmar.

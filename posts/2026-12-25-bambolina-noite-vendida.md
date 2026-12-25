@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Trancamos a porta, e a dívida saiu pela janela
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Um escritório que vende shows precisa responder duas perguntas o tempo todo: essa data está livre? Quanto falta receber? O Bambolina acompanha cada noite, da reserva ao acerto da bilheteria. O contratante recebe um link, assina o contrato, copia o Pix e confere a divisão, sem criar conta.

@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: João Lima (criança, 5 anos) não são dois adultos
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Contrato em PDF, comprovante no WhatsApp, lista em planilha e mesas no papel. A Véspera junta isso em um link para quem contratou o buffet. A pessoa assina, acompanha as parcelas, cola a lista de convidados e fecha o número final. Se passou do combinado, a conta aparece linha por linha, e a cobrança extra só nasce depois do aceite.

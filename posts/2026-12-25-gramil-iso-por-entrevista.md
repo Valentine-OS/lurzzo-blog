@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: A frase torta de quem faz o serviço
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Um cliente grande pede o certificado ISO 9001, e a metalúrgica pequena copia o manual de outra empresa. O papel fica bonito e não bate com a oficina. O Gramil tenta o contrário. Ele pergunta coisas como "Saiu peça ruim. Para onde ela vai e quem decide o destino?" e encaixa a resposta, com as palavras de quem contou, em um dos 12 documentos do sistema da qualidade.

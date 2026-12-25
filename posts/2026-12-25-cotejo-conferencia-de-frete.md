@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O programa achou que Porto Seguro era uma taxa
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 A transportadora cobrou o frete combinado? Para responder, alguém precisa achar a rota e a faixa de peso na tabela, comparar o peso real com o cubado, somar taxas e embutir o ICMS. O Cotejo refaz essa conta para cada documento de transporte e põe o cobrado ao lado do combinado, parcela por parcela. Depois escreve a contestação.

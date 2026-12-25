@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O voto que caiu na atriz errada
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Escolher elenco de publicidade costuma passar por um grupo de WhatsApp cheio de vídeos baixados, renomeados e reenviados. No Deixa, o ator abre um link, lê cachê e datas, autoriza o uso e manda o teste sem criar conta. Direção, agência e cliente assistem na mesma tela, comentam no segundo exato e votam.

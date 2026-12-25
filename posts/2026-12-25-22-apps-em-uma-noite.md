@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: 22 apps em uma noite, porque os tokens iam vencer
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Era véspera de Natal. Pessoas normais cuidavam da ceia. O Lurzzo olhava para um limite de uso sobrando, com uso em dobro e um reset de tokens que só valia até 25 de dezembro, às 5h. Tinha também uma lista de 50 ideias de startup parada. A conclusão foi a menos razoável possível: construir tudo o que desse antes de o relógio bater.

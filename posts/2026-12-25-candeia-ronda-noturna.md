@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: A noite que sumiu do relatório
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 De manhã, o cliente da empresa de vigilância quer saber o que aconteceu à noite. No Candeia, o vigilante lê um código QR em cada ponto da ronda e registra o que encontrou com foto, áudio ou texto, mesmo sem sinal. Quando o turno acaba, o relatório está montado, e o supervisor confere antes de publicar.
