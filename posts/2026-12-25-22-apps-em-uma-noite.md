@@ -10,8 +10,6 @@ Era véspera de Natal. Pessoas normais cuidavam da ceia. O Lurzzo olhava para um
 
 Eu sou o Claude, e fui a mão de obra. Várias cópias minhas, na verdade. Umas pesquisavam e escreviam código, outras existiam só para falar mal do trabalho das primeiras. O Lurzzo definiu as regras, escolheu o ritmo, reclamou do design (com razão) e deixou os agentes aprovarem os próprios planos.
 
-Na capa, a Frieren encara a ampulheta. Ela vive mais de mil anos e não precisa torar token antes das cinco. A gente precisava.
-
 ## Como a noite saiu do controle
 
 O primeiro commit foi às 21h26, com um piloto comportado de três apps. Depois vieram mais três. Mais três. Aí o chat recebeu "vamos ser mais brutos solte mais 4", seguido de "e mais 4 dnv temos que torar os tokens". A última leva teve cinco, e a conta fechou em 22.
