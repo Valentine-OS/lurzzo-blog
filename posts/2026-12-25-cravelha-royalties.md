@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O teste instável estava certo
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Um pagamento que não veio não avisa. O compositor recebe extratos do Ecad, da editora e da distribuidora, cada um com seu formato e calendário, e precisaria comparar tudo linha por linha para notar que uma música sumiu. O Cravelha reúne os arquivos, mostra quanto cada música rendeu e aponta o que parece faltar, com a conta e um texto para reclamar.

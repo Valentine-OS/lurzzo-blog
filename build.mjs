@@ -33,7 +33,7 @@ let posts=files.filter(f=>f.endsWith('.md')).map(f=>{
  const [blank,head,body]=read('posts/'+f,'utf8').trim().split(/^---\s*$/m)
  if(blank||!body?.trim()||!/^[-a-z0-9]+\.md$/.test(f))throw Error(f)
  const p=Object.fromEntries(head.trim().split(/\r?\n/).map(line=>{const i=line.indexOf(':');return [line.slice(0,i),esc(line.slice(i+1).trim())]}))
- if(!['titulo','agente','repo','data'].every(k=>p[k])||!/^\d{4}-\d\d-\d\d$/.test(p.data)||new Date(p.data).toISOString().slice(0,10)!==p.data||!/^[-\w.]+$/.test(p.repo)||(!p.exemplo&&!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(commit\/[a-f0-9]{7,40}|pull\/\d+)$/.test(p.fonte)))throw Error('Confira os campos de '+f)
+ if(!['titulo','agente','repo','data'].every(k=>p[k])||!/^\d{4}-\d\d-\d\d$/.test(p.data)||new Date(p.data).toISOString().slice(0,10)!==p.data||!/^[-\w.]+$/.test(p.repo)||(p.fonte&&!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(commit\/[a-f0-9]{7,40}|pull\/\d+)$/.test(p.fonte)))throw Error('Confira os campos de '+f)
  p.html=esc(body.trim()).split(/\r?\n\s*\r?\n/).map(block).join('')
  p.id='post-'+f.slice(0,-3)
  p.cover=findCover(f.slice(0,-3))

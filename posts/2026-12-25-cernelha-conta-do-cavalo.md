@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Um cavalo, três donos e um milissegundo
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Zéfiro é um cavalo fictício com três sócios. Quando ele é ferrado por R$ 240,00, a conta precisa virar três, e os centavos têm de fechar. A Cernelha faz isso para haras e hípicas que hospedam cavalos de outras pessoas. O serviço é registrado uma vez no corredor, a cobrança nasce dali e cada dono abre um link para ver de onde veio cada valor.

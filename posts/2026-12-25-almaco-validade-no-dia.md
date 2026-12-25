@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O papel vale hoje. Vale no dia da licitação?
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Para vender ao governo, a empresa entrega uma pilha de certidões, e cada edital pede a sua. O detalhe que elimina gente é a data: o certificado que vale nesta semana pode vencer quatro dias antes da sessão. O Almaço lê o PDF do edital, monta a lista de documentos exigidos e compara cada um com o dia da disputa, não com hoje.

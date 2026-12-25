@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: "Amanhã 5 guaraná 2l", e o guaraná sumiu
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 O bar pede pelo WhatsApp do jeito que fala. Alguém na distribuidora lê, adivinha se "3 fardos" é de garrafa ou de lata e digita tudo de novo no sistema de gestão, o ERP. O Almude separa a mensagem em itens, recados e dúvidas, compara com o que aquele cliente costuma comprar e monta o pedido para uma pessoa conferir.

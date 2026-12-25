@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: R$ 50,00 por uma blusa que não foi vendida
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Quem deixa roupa em um brechó para vender costuma receber a conta pronta e sem explicação. Na Entretela, o percentual, o limite de desconto e o prazo são combinados na entrada e aceitos por um link. Depois, a dona da peça vê o que vendeu, por quanto e de onde saiu o valor dela.

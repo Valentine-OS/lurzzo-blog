@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O salário da Ana no recibo do José
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 O sistema de folha gera um PDF só, com o contracheque de todo mundo. Alguém no escritório de contabilidade separa as páginas e manda uma a uma. O Picote divide o arquivo, descobre de quem é cada recibo e entrega a cada pessoa um link com apenas o dela.

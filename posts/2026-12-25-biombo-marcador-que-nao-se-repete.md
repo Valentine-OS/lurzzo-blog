@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Por que o [CPF_1] era perigoso
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Um advogado quer resumir uma petição com IA e tem duas opções ruins: expor os dados do cliente ou trocar tudo à mão. O Biombo é uma extensão do Chrome que segura a colagem no ChatGPT, no Claude ou no Gemini e troca cada dado por um marcador, como [CPF_412]. Quando a resposta chega, o painel lateral a mostra com os dados verdadeiros de volta.

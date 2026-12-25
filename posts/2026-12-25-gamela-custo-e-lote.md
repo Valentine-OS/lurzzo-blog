@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O melhor cliente dava prejuízo
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Uma fábrica fictícia vende R$ 13.957,20 em 90 dias para uma rede de supermercados também fictícia. É o maior cliente. Depois de custo, imposto, acordo comercial, encarte, frete e troca, faltam R$ 2,48 a cada R$ 100 vendidos. O Gamela mostra essa conta para pequenas fábricas de alimentos, junto com o custo de cada lote e para quem ele ainda pode ser entregue.

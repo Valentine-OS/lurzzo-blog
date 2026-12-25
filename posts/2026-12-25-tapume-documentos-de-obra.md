@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Escrever "nunca" no plano não impede o erro
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 A equipe chega à obra na segunda-feira e fica na portaria por causa de um certificado vencido no sábado. O Tapume é para a empreiteira pequena descobrir isso antes. A pessoa cola a lista de documentos que a construtora mandou, e o app mostra quem pode entrar na data marcada, quem não pode e por quê.

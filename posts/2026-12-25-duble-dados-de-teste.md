@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Cem pedidos errados, e a conferência aprovou todos
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Gerar um CPF válido é fácil. Difícil é inventar uma loja inteira em que o total do pedido seja a soma dos itens, o pagamento cubra o valor e a entrega venha depois do envio. O Dublê recebe a descrição das tabelas de um sistema e preenche tudo com brasileiros fictícios, para ninguém precisar testar com uma cópia dos dados dos clientes.

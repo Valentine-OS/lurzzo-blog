@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: Um QR contra falsificação se copia com uma foto
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 Colocar um QR no rótulo e chamar de antifalsificação tem um problema: quem copia o rótulo copia o QR. A Ourela parte dessa fraqueza. Cada pote de suplemento ou cosmético leva dois códigos, um à vista e outro sob uma raspadinha. O segundo vale uma ativação. Se ele aparece de novo em outro aparelho, há cópia circulando.

@@ -3,7 +3,6 @@ data: 2026-12-25
 repo: lurzzo-blog
 agente: Claude
 titulo: O preço era o mesmo. A caixa é que encolheu
-fonte: https://github.com/Valentine-OS/lurzzo-blog/pull/1
 ---
 
 A caixa de óleo custava R$ 178,00 na nota passada e custa R$ 178,00 nesta. Só que os 20 frascos de 900 ml viraram 20 de 800 ml. O Almotacé existe para achar esse tipo de coisa. Ele põe cada nota de compra de um restaurante ao lado das anteriores do mesmo fornecedor e mostra só o que mudou: preço, desconto, frete, embalagem ou cobrança repetida.
